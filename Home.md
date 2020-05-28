@@ -38,7 +38,7 @@ sc_data <- donorBM0828_sc_mat
 ref_data <- donorBM0828_bulk_mat
 ```
 
-### Building the models
+### Build model
 The main parameters for running function `runRA3`:
 
 * **K2**, **K3** are the number of compomnents contained in the second part ![equation](https://latex.codecogs.com/svg.latex?W_2%20%5Ctimes%20H_2) and third part ![equation](https://latex.codecogs.com/svg.latex?W_3%20%5Ctimes%20H_3) of RA3 model, the default value is set as K2 = 5, K3 = 5.
@@ -47,7 +47,7 @@ The main parameters for running function `runRA3`:
 
 * **ttest** is a logcial indicator deciding whether a one sample t-test should be done for the output estimated ![equation](https://latex.codecogs.com/svg.latex?H_2), which would select most significantly informative components contained in ![equation](https://latex.codecogs.com/svg.latex?H).
 
-### Interpreting the models
+### Interpret model
 To run RA3 model, you only need to run the function `runRA3`:
 
 ```javascript
@@ -113,7 +113,7 @@ RA3 introduces a spike-and-slab setting which detects directions that lead to go
 
 Besides using abundant bulk data as reference, we also display an example which established a pseudo-bulk reference data by averaging single cells of the same ground-truth biological cell type. 
 
-### Input the data
+### Input data
 
 Here we load the already established pseudo-bulkk reference data *forebrain_bulk_mat* as reference data for RA3, and *forebrain_sc_mat* as scATAC-seq count matrix.
 
@@ -121,7 +121,7 @@ Here we load the already established pseudo-bulkk reference data *forebrain_bulk
 sc_data2 <- forebrain_sc_mat
 ref_data2 <- forebrain_bulk_mat
 ```
-### Building and interpreting the models
+### Build and interpret model
 
 We use `runRA3()` to establish the model with input data: *forebrain_sc_mat*, *forebrain_bulk_mat* and defaut parameters: K2 = 5, K3 = 5, normalize = TRUE, ttest = TRUE.
 
