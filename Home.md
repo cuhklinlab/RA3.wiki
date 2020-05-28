@@ -1,7 +1,7 @@
 # RA3 on Single Cell ATAC data guided by reference data
 
 ## Installation
-You can install the released version of package Ra3 from Github:
+You can install the released version of package RA3 from Github:
 ```javascript
 devtools::install_github("cuhklinlab/RA3")
 ```
@@ -10,19 +10,6 @@ devtools::install_github("cuhklinlab/RA3")
 RA3 is a R/Bioconductor package for the integrative analysis of scATAC-seq data, which could be used to extract effective latent features of single cells for downstream analyses such as visualization, clustering, and trajectory inference. The name RA3 refers to reference-guided analysis of scATAC-seq data. 
 
 RA3 characterizes the high-dimensional sparse scATAC-seq data as three components, including shared biological variation in single-cell and reference data, unique biological variation in single cells that separates distinct or rare cell types from the other cells, and other variations such as technical variation. It could use reference built from bulk ATAC-seq data, bulk DNase-seq data, an accessibility annotation tool (Chen et al., 2019), aggregated scATAC-seq data, etc. 
-
-Borrowing the general framework of probabilistic PCA, RA3 models the observed $p$ features/regions for the $j-$th cell $\mathbf{y}_j \in \mathbb{R}^{p \times 1}$ as folows:
-$$
-\begin{aligned}
-\mathbf{y}_{j} | \boldsymbol{\lambda}_{j} & \sim \mathcal{N}_{p}\left(\boldsymbol{\lambda}_{j}, \sigma^{2} \mathbf{I}_{p}\right) ,\\
-\boldsymbol{\lambda}_{j}=& \boldsymbol{\beta} \mathbf{x}_{j}+\mathbf{W h}_{j}, \boldsymbol{\lambda}_{j} \in \mathbb{R}^{p \times 1}.
-\end{aligned}
-$$
-The columns in $\mathbf{W}$ have similar interpretatiin as the projection vectors in PCA, and $\mathbf{h}_j$ can be interpreted as the low-dimensional representation of $\mathbf{y}_j$. We further decommposes the term $\mathbf{W}\mathbf{h}_j$ into three parts:
-$$
-\mathbf{W h}_{j}=\mathbf{W}_{1} \mathbf{h}_{j_{1}}+\mathbf{W}_{2} \mathbf{h}_{j_{2}}+\mathbf{W}_{3} \mathbf{h}_{j_{3}},
-$$
-where the first part $\mathbf{W}_1\mathbf{h}_{j1} \in \mathbb{R}^{p\times K_1}$ utilizes prior information from the reference data and capture the shared biological variation in scATAC-sec data and reference data; the second part $\mathbf{W}_2\mathbf{h}_{j2} \in \mathbb{R}^{p \times K_2}$ captures the variation unique in scATAC-sec that seperates distinct and rare cell types from the other cells; the third part $\mathbf{W}_3\mathbf{h}_{j3} \in \mathbb{R}^{p \times K_3}$ models other variation such as technical variation.
 
 ## Running RA3
 
@@ -54,11 +41,11 @@ ref_data <- donorBM0828_bulk_mat
 ### Building the models
 The main parameters for running function `runRA3`:
 
-* **K2**, **K3** are the number of compomnents contained in the second part $\mathbf{W}_2\mathbf{H}_2$ and third part $\mathbf{W}_3\mathbf{H}_3$ of RA3 model, the default value is set as K2 = 5, K3 = 5.
+* **K2**, **K3** are the number of compomnents contained in the second part ![equation](https://latex.codecogs.com/svg.latex?W_2%20%5Ctimes%20H_2) and third part ![equation](https://latex.codecogs.com/svg.latex?W_3%20%5Ctimes%20H_3) of RA3 model, the default value is set as K2 = 5, K3 = 5.
 
-* **normalize** is a logical indicator for whether the output estimated $\mathbf{W}$ should be normalized through each components, corresponding scale would be mupltiplied to $\mathbf{H}$.
+* **normalize** is a logical indicator for whether the output estimated ![equation](https://latex.codecogs.com/svg.latex?W) should be normalized through each components, corresponding scale would be mupltiplied to ![equation](https://latex.codecogs.com/svg.latex?H).
 
-* **ttest** is a logcial indicator deciding whether a one sample t-test should be done for the output estimated $\mathbf{H}_2$, which would select most significantly informative components contained in $\mathbf{H}$.
+* **ttest** is a logcial indicator deciding whether a one sample t-test should be done for the output estimated ![equation](https://latex.codecogs.com/svg.latex?H_2), which would select most significantly informative components contained in ![equation](https://latex.codecogs.com/svg.latex?H).
 
 ### Interpreting the models
 To run RA3 model, you only need to run the function `runRA3`:
@@ -111,7 +98,7 @@ ggplot(bulk_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 1
 
 #### Visualization of RA3
 
-We use a t-SNE for visualization of the RA3-obtained latent features **H**.
+We use a t-SNE for visualization of the RA3-obtained latent features ![equation](https://latex.codecogs.com/svg.latex?H).
 
 ```javascript
 H_tsne <- Rtsne::Rtsne(t(result$H[1: (nrow(result$H)-5), ]))$Y
@@ -130,7 +117,7 @@ Besides using abundant bulk data as reference, we also display an example which 
 
 Here we load the already established pseudo-bulkk reference data *forebrain_bulk_mat* as reference data for RA3, and *forebrain_sc_mat* as scATAC-seq count matrix.
 
-```{r, eval=TRUE,message=FALSE,results='hide', fig.height=4, fig.width=5}
+```javascript
 sc_data2 <- forebrain_sc_mat
 ref_data2 <- forebrain_bulk_mat
 ```
@@ -138,7 +125,7 @@ ref_data2 <- forebrain_bulk_mat
 
 We use `runRA3()` to establish the model with input data: *forebrain_sc_mat*, *forebrain_bulk_mat* and defaut parameters: K2 = 5, K3 = 5, normalize = TRUE, ttest = TRUE.
 
-```{r, eval=TRUE, results='hide', message=FALSE, fig.height=4, fig.width=5}
+```javascript
 result2 <- runRA3(sc_data2, ref_data2)
 ```
 
@@ -154,7 +141,7 @@ runRA3 returns a list with estimated parameters and latent vatiables contained i
 
 First we normalize data with TF-IDF by the data-preprocess function `Dataprep` of RA3:
 
-```{r, eval=TRUE}
+```javascript
 data2 <- Dataprep(sc_data2, ref_data2)
 sc_data2_nml <- data2$sc_data
 ref_data2_nml <- data2$ref_data
@@ -162,7 +149,7 @@ ref_data2_nml <- data2$ref_data
 
 We use PCA to obtain the latent features on the normalized single-cell data, the t-SNE visualization is displayed by following:
 
-```{r, eval=TRUE, fig.align='center', fig.height=4, fig.width=5}
+```javascript
 library(ggplot2)
 res2_pca <- irlba::irlba(t(sc_data2_nml), nv=10)
 score2_pca <- res2_pca$u %*% diag(res2_pca$d)
@@ -175,7 +162,7 @@ ggplot(pca2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label2), shape = 
 
 Then we scores each cell by the identified PCs of variation in pseudo-bulk ATAC-seq samples, and deploy t-SNE directly onto the obtaned scores.
 
-```{r, eval=TRUE, fig.align='center', fig.height=4, fig.width=5}
+```javascript
 res2_bulk <- prcomp(ref_data2_nml, center = T, retx = T)
 coeff2_bulk <- res2_bulk$rotation
 bulk2_tsne <- Rtsne::Rtsne(t(sc_data2_nml) %*% coeff2_bulk)$Y
@@ -188,7 +175,7 @@ ggplot(bulk2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label2), shape =
 
 Finally, we present the t-SNE visualization of latent features extracted by RA3, guided by the aggregatting single cell data.
 
-```{r, eval=TRUE, fig.align='center', fig.height=4, fig.width=5}
+```javascript
 H2_tsne <- Rtsne::Rtsne(t(result2$H[1: (nrow(result2$H)-5), ]))$Y
 H2_tsne <- as.data.frame(H2_tsne)
 colnames(H2_tsne) <- c('tsne1', 'tsne2')
