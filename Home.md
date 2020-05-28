@@ -162,6 +162,7 @@ colnames(pca2_tsne) <- c('tsne1','tsne2')
 cell_label2 <- forebrain_label_mat
 ggplot(pca2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label2), shape = 10, position = ggplot2::position_jitter()) + labs(title = "pca tsne")
 ```
+![Visualization of PCA](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_1.png)
 
 Then we scores each cell by the identified PCs of variation in pseudo-bulk ATAC-seq samples, and deploy t-SNE directly onto the obtaned scores.
 
@@ -173,6 +174,7 @@ bulk2_tsne <- as.data.frame(bulk2_tsne)
 colnames(bulk2_tsne) <- c('tsne1','tsne2')
 ggplot(bulk2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label2), shape = 10, position = ggplot2::position_jitter()) + labs(title="bulk projection tsne")
 ```
+![Visualization of Bulk Projection](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_2.png)
 
 #### Visualization of RA3
 
@@ -184,6 +186,7 @@ H2_tsne <- as.data.frame(H2_tsne)
 colnames(H2_tsne) <- c('tsne1', 'tsne2')
 ggplot(H2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label2), shape = 10, position = ggplot2::position_jitter()) + labs(title = "RA3 tsne")
 ```
+![Visualization of RA3](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_3.png)
 
 # References
 
