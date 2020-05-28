@@ -86,7 +86,7 @@ ggplot(pca_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 10
 ```
 ![Visualization of PCA](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/A_1.png)
 
-Then we scores each cell by the identified PCs of variation in bulk ATAC-seq samples, and deploy t-SNE directly onto the obtained scores. However, this reference guided approach still can not even distinguish CLP from the other cells while simple PCA can.
+Then we score each cell by the identified PCs of variation in bulk ATAC-seq samples, and deploy t-SNE directly onto the obtained scores. However, this reference guided approach still can not even distinguish CLP from the other cells while simple PCA can.
 
 ```javascript
 res_bulk <- prcomp(ref_data_nml, center = T, retx = T)
@@ -164,7 +164,7 @@ ggplot(pca2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label2), shape = 
 ```
 ![Visualization of PCA](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_1.png)
 
-Then we scores each cell by the identified PCs of variation in pseudo-bulk ATAC-seq samples, and deploy t-SNE directly onto the obtaned scores.
+Then we score each cell by the identified PCs of variation in pseudo-bulk ATAC-seq samples, and deploy t-SNE directly onto the obtaned scores.
 
 ```javascript
 res2_bulk <- prcomp(ref_data2_nml, center = T, retx = T)
