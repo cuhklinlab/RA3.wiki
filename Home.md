@@ -96,7 +96,7 @@ bulk_tsne <- as.data.frame(bulk_tsne)
 colnames(bulk_tsne) <- c('tsne1','tsne2')
 ggplot(bulk_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 10, position = ggplot2::position_jitter()) + labs(title="bulk projection tsne")
 ```
-![Visualization of Bulk Projection](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/A_1.png)
+![Visualization of Bulk Projection](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/A_2.png)
 
 #### Visualization of RA3
 
@@ -194,5 +194,5 @@ ggplot(H2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label2), shape = 10
 
 2. Buenrostro, J. D. et al. Integrated single-cell analysis maps the continuous regulatory landscape of human hematopoietic differentiation. Cell 173, 1535–1548 e16 (2018).
 
-# SessionInfo
+
 
