@@ -6,12 +6,12 @@
 
 ## Tutorial with two examples
 
-* [A. RA3 on scCAS data guided by aggregating single-cell data](https://github.com/cuhklinlab/RA3/wiki#b-ra3-on-scCAS-data-guided-by-aggregating-single-cell-data)
+* [A. RA3 on scCAS data guided by aggregating single-cell data](https://github.com/cuhklinlab/RA3/wiki#a-ra3-on-scCAS-data-guided-by-aggregating-single-cell-data)
   * [Input data](https://github.com/cuhklinlab/RA3/wiki#input-data)
   * [Build and Interpret model](https://github.com/cuhklinlab/RA3/wiki#build-and-interpret-model)
   * [Downstream analysis: Visualization](https://github.com/cuhklinlab/RA3/wiki#downstream-analysis-visualization)
 
-* [B. RA3 on scCAS data guided by abundant bulk data](https://github.com/cuhklinlab/RA3/wiki#a-ra3-on-scCAS-data-guided-by-abundant-bulk-data)
+* [B. RA3 on scCAS data guided by abundant bulk data](https://github.com/cuhklinlab/RA3/wiki#b-ra3-on-scCAS-data-guided-by-abundant-bulk-data)
   * [Input data](https://github.com/cuhklinlab/RA3/wiki#input-data-1)
   * [Build model](https://github.com/cuhklinlab/RA3/wiki#build-model)
   * [Interpret model](https://github.com/cuhklinlab/RA3/wiki#interpret-model)
