@@ -15,6 +15,13 @@ RA3 characterizes the high-dimensional sparse scCAS data as three components, in
 
 In this vignette, we will show two example using RA3 for integrative analysis. Running RA3 uses main function `runRA3`.
 
+First, load package RA3:
+
+```javascript
+library(RA3)
+```
+
+We would use main function `runRA3()` to estimate a RA3 model, the input data consists of two parts: **sc_data** referring to scCAS data and **ref_data** as reference data.
 
 
 ## A. RA3 on scCAS data guided by aggregating single-cell data
@@ -103,13 +110,7 @@ In this example we want to show RA3 could take advantages of abundant bulk data.
 
 ### Input data
 
-First, load package RA3:
-
-```javascript
-library(RA3)
-```
-
-We would use main function `runRA3()` to estimate a RA3 model, the input data consists of two parts: **sc_data** referring to scCAS data and **ref_data** as reference data. The input data should be **count matrix**. Load data:
+The input data should be **count matrix**. Load data:
 
 ```javascript
 sc_data <- donorBM0828_sc_mat
