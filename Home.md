@@ -45,9 +45,10 @@ The main parameters for running function `runRA3`:
 * **ttest** is a logcial indicator deciding whether a one sample t-test should be done for the output estimated ![equation](https://latex.codecogs.com/svg.latex?H_2), which would select most significantly informative components contained in ![equation](https://latex.codecogs.com/svg.latex?H).
 
 ### Interpret model
-To run RA3 model, you only need to run the function `runRA3`:
+To run RA3 model, you only need to run the function `runRA3`. This chunk will take around 190 seconds on a standard MacBook Pro computer (8 GB RAM, 4 cores@2.4 GHz).
 
 ```javascript
+
 result <- runRA3(sc_data, ref_data)
 ```
 
@@ -123,7 +124,7 @@ ref_data2 <- forebrain_bulk_mat
 ```
 ### Build and interpret model
 
-We use `runRA3()` to establish the model with input data: *forebrain_sc_mat*, *forebrain_bulk_mat* and defaut parameters: K2 = 5, K3 = 5, normalize = TRUE, ttest = TRUE.
+We use `runRA3()` to establish the model with input data: *forebrain_sc_mat*, *forebrain_bulk_mat* and defaut parameters: K2 = 5, K3 = 5, normalize = TRUE, ttest = TRUE. This chunk will take around 60 seconds on a standard MacBook Pro computer (8 GB RAM, 4 cores@2.4 GHz).
 
 ```javascript
 result2 <- runRA3(sc_data2, ref_data2)
