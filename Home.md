@@ -13,11 +13,8 @@ RA3 characterizes the high-dimensional sparse scATAC-seq data as three component
 
 ## Running RA3
 
-In this vignette, we will show two example using RA3 for integrative analysis. Running RA3 uses main function `runRA3`, which consists of 2 main steps: 
+In this vignette, we will show two example using RA3 for integrative analysis. Running RA3 uses main function `runRA3`.
 
-1. load data and calculate initializatioin for the model building function `RA3_EM`,
-
-2. run model estimation function `RA3_EM`.
 
 ## A. RA3 on scATAC data guided by abundant bulk data
 
