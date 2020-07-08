@@ -6,7 +6,7 @@
 
 ## Tutorial with two examples
 
-* [A. RA3 on scCAS data guided by abundant bulk data](https://github.com/cuhklinlab/RA3/wiki#a-ra3-on-scatac-data-guided-by-abundant-bulk-data)
+* [A. RA3 on scCAS data guided by abundant bulk data](https://github.com/cuhklinlab/RA3/wiki#a-ra3-on-scCAS-data-guided-by-abundant-bulk-data)
   * [Input data](https://github.com/cuhklinlab/RA3/wiki#input-data)
   * [Build model](https://github.com/cuhklinlab/RA3/wiki#build-model)
   * [Interpret model](https://github.com/cuhklinlab/RA3/wiki#interpret-model)
