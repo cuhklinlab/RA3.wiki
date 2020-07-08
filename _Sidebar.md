@@ -11,7 +11,7 @@
   * [Build model](https://github.com/cuhklinlab/RA3/wiki#build-model)
   * [Interpret model](https://github.com/cuhklinlab/RA3/wiki#interpret-model)
   * [Downstream analysis: Visualization](https://github.com/cuhklinlab/RA3/wiki#downstream-analysis-visualization)
-* [B. RA3 on scCAS data guided by aggregating single-cell data](https://github.com/cuhklinlab/RA3/wiki#b-ra3-on-scatac-data-guided-by-aggregating-single-cell-data)
+* [B. RA3 on scCAS data guided by aggregating single-cell data](https://github.com/cuhklinlab/RA3/wiki#b-ra3-on-scCAS-data-guided-by-aggregating-single-cell-data)
   * [Input data](https://github.com/cuhklinlab/RA3/wiki#input-data-1)
   * [Build and Interpret model](https://github.com/cuhklinlab/RA3/wiki#build-and-interpret-model)
   * [Downstream analysis: Visualization](https://github.com/cuhklinlab/RA3/wiki#downstream-analysis-visualization-1)
