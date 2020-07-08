@@ -26,7 +26,7 @@ We would use main function `runRA3()` to estimate a RA3 model, the input data co
 
 ## A. RA3 on scCAS data guided by aggregating single-cell data
 
-Besides using abundant bulk data as reference, we also display an example which established a pseudo-bulk reference data by averaging single cells of the same ground-truth biological cell type. 
+In this example, we show a case using an established pseudo-bulk reference data for RA3, by averaging single cells of the same ground-truth biological cell type. 
 
 ### Input data
 
