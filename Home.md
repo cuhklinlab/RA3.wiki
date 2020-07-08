@@ -44,7 +44,7 @@ The main parameters for running function `runRA3`:
 To run RA3 model, you only need to run the function `runRA3`. This chunk will take around 190 seconds on a standard MacBook Pro computer (8 GB RAM, 4 cores@2.4 GHz).
 
 ```javascript
-
+set.seed(2020)
 result <- runRA3(sc_data, ref_data)
 ```
 
@@ -64,18 +64,28 @@ First we normalize data with TF-IDF by the data-preprocess function `Dataprep` o
 data_nml <- Dataprep(sc_data, ref_data)
 sc_data_nml <- data_nml$sc_data
 ref_data_nml <- data_nml$ref_data
+cell_label <- donorBM0828_label_mat
 ```
 
 To illustrate RA3's effectiveness, we first use PCA to obtain the latent features on the normalized single-cell data, which shows unsatisfactory performance that only slightly separates cells of CLP and MEP from the other cells. 
 
 ```javascript
 library(ggplot2)
+theme_set(theme_gray() +
+              theme(
+                axis.line = element_line(size=0.5),
+                panel.background = element_rect(fill=NA,size=rel(20)),
+                panel.grid.minor = element_line(colour = NA),
+                axis.text = element_text(size=16),
+                axis.title = element_text(size=18)
+              )
+  )
 res_pca <- irlba::irlba(t(sc_data_nml), nv=10)
 score_pca <- res_pca$u %*% diag(res_pca$d)
+set.seed(23)
 pca_tsne <- Rtsne::Rtsne(score_pca)$Y
 pca_tsne <- as.data.frame(pca_tsne)
 colnames(pca_tsne) <- c('tsne1','tsne2')
-cell_label <- donorBM0828_label_mat
 ggplot(pca_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 10, position = ggplot2::position_jitter()) + labs(title = "pca tsne")
 ```
 ![Visualization of PCA](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/A_1.png)
@@ -85,6 +95,7 @@ Then we score each cell by the identified PCs of variation in bulk ATAC-seq samp
 ```javascript
 res_bulk <- prcomp(ref_data_nml, center = T, retx = T)
 coeff_bulk <- res_bulk$rotation
+set.seed(23)
 bulk_tsne <- Rtsne::Rtsne(t(sc_data_nml) %*% coeff_bulk)$Y
 bulk_tsne <- as.data.frame(bulk_tsne)
 colnames(bulk_tsne) <- c('tsne1','tsne2')
@@ -97,7 +108,8 @@ ggplot(bulk_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 1
 We use a t-SNE for visualization of the RA3-obtained latent features ![equation](https://latex.codecogs.com/svg.latex?H).
 
 ```javascript
-H_tsne <- Rtsne::Rtsne(t(result$H[1: (nrow(result$H)-5), ]))$Y
+set.seed(23)
+H_tsne <- Rtsne::Rtsne(t(result$H))$Y
 H_tsne <- as.data.frame(H_tsne)
 colnames(H_tsne) <- c('tsne1', 'tsne2')
 ggplot(H_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 10, position = ggplot2::position_jitter()) + labs(title = "RA3 tsne")
@@ -123,6 +135,7 @@ ref_data2 <- forebrain_bulk_mat
 We use `runRA3()` to establish the model with input data: *forebrain_sc_mat*, *forebrain_bulk_mat* and default parameters: K2 = 5, K3 = 5. This chunk will take around 60 seconds on a standard MacBook Pro computer (8 GB RAM, 4 cores@2.4 GHz).
 
 ```javascript
+set.seed(2020)
 result2 <- runRA3(sc_data2, ref_data2)
 ```
 
@@ -142,6 +155,7 @@ First we normalize data with TF-IDF by the data-preprocess function `Dataprep` o
 data2 <- Dataprep(sc_data2, ref_data2)
 sc_data2_nml <- data2$sc_data
 ref_data2_nml <- data2$ref_data
+cell_label2 <- forebrain_label_mat
 ```
 
 We use PCA to obtain the latent features on the normalized single-cell data, the t-SNE visualization is displayed by following:
@@ -150,10 +164,10 @@ We use PCA to obtain the latent features on the normalized single-cell data, the
 library(ggplot2)
 res2_pca <- irlba::irlba(t(sc_data2_nml), nv=10)
 score2_pca <- res2_pca$u %*% diag(res2_pca$d)
+set.seed(2020)
 pca2_tsne <- Rtsne::Rtsne(score2_pca)$Y
 pca2_tsne <- as.data.frame(pca2_tsne)
 colnames(pca2_tsne) <- c('tsne1','tsne2')
-cell_label2 <- forebrain_label_mat
 ggplot(pca2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label2), shape = 10, position = ggplot2::position_jitter()) + labs(title = "pca tsne")
 ```
 ![Visualization of PCA](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_1.png)
@@ -163,6 +177,7 @@ Then we score each cell by the identified PCs of variation in pseudo-bulk ATAC-s
 ```javascript
 res2_bulk <- prcomp(ref_data2_nml, center = T, retx = T)
 coeff2_bulk <- res2_bulk$rotation
+set.seed(2020)
 bulk2_tsne <- Rtsne::Rtsne(t(sc_data2_nml) %*% coeff2_bulk)$Y
 bulk2_tsne <- as.data.frame(bulk2_tsne)
 colnames(bulk2_tsne) <- c('tsne1','tsne2')
@@ -175,7 +190,8 @@ ggplot(bulk2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label2), shape =
 Finally, we present the t-SNE visualization of latent features extracted by RA3, guided by the aggregatting single cell data.
 
 ```javascript
-H2_tsne <- Rtsne::Rtsne(t(result2$H[1: (nrow(result2$H)-5), ]))$Y
+set.seed(2020)
+H2_tsne <- Rtsne::Rtsne(t(result2$H))$Y
 H2_tsne <- as.data.frame(H2_tsne)
 colnames(H2_tsne) <- c('tsne1', 'tsne2')
 ggplot(H2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label2), shape = 10, position = ggplot2::position_jitter()) + labs(title = "RA3 tsne")
