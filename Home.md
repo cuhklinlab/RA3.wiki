@@ -35,8 +35,8 @@ In this example, we show a case using an established pseudo-bulk reference data 
 Here we load the already established pseudo-bulk reference data *forebrain_bulk_mat* as reference data for RA3, and *forebrain_sc_mat* as scCAS count matrix. To investigate the influence of incomplete reference data, we left out MG and OC cells in constructing the pseudo-bulk reference data. 
 
 ```javascript
-sc_data2 <- forebrain_sc_mat
-ref_data2 <- forebrain_bulk_mat
+sc_data <- forebrain_sc_mat
+ref_data <- forebrain_bulk_mat
 ```
 ### Build and interpret model
 
@@ -44,7 +44,7 @@ We use `runRA3()` to establish the model with input data: *forebrain_sc_mat*, *f
 
 ```javascript
 set.seed(2020)
-result2 <- runRA3(sc_data2, ref_data2)
+result <- runRA3(sc_data, ref_data)
 ```
 
 runRA3 returns a list with estimated parameters and latent variables contained in RA3 model:
@@ -53,17 +53,17 @@ runRA3 returns a list with estimated parameters and latent variables contained i
 
 * **Other Parameters**: **W**, **Beta**, **Gamma**, **A**, **sigma_s** are estimated essential parameters in RA3 model, **lgp** refers to the largest log posterior value when EM algorithm converges.
 
-### Downstream analysis: Visualization
+### Visualization
 
 #### Visualization of latent features obtained by PCA and bulk projection approach
 
 First we normalize data with TF-IDF by the data-preprocess function `Dataprep` of RA3:
 
 ```javascript
-data2 <- Dataprep(sc_data2, ref_data2)
-sc_data2_nml <- data2$sc_data
-ref_data2_nml <- data2$ref_data
-cell_label2 <- forebrain_label_mat
+data2 <- Dataprep(sc_data, ref_data)
+sc_data_nml <- data2$sc_data
+ref_data_nml <- data2$ref_data
+cell_label <- forebrain_label_mat
 ```
 
 We use PCA to obtain the latent features on the normalized single-cell data, the t-SNE visualization is displayed by following:
@@ -79,25 +79,25 @@ theme_set(theme_gray() +
                 axis.title = element_text(size=18)
               )
   )
-res2_pca <- irlba::irlba(t(sc_data2_nml), nv=10)
-score2_pca <- res2_pca$u %*% diag(res2_pca$d)
+res_pca <- irlba::irlba(t(sc_data_nml), nv=10)
+score_pca <- res_pca$u %*% diag(res_pca$d)
 set.seed(2020)
-pca2_tsne <- Rtsne::Rtsne(score2_pca)$Y
-pca2_tsne <- as.data.frame(pca2_tsne)
-colnames(pca2_tsne) <- c('tsne1','tsne2')
-ggplot(pca2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label2), shape = 10, position = ggplot2::position_jitter()) + labs(title = "pca tsne")
+pca_tsne <- Rtsne::Rtsne(score_pca)$Y
+pca_tsne <- as.data.frame(pca_tsne)
+colnames(pca_tsne) <- c('tsne1','tsne2')
+ggplot(pca_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title = "pca tsne")
 ```
 ![Visualization of PCA](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_1.png)
 
 Then we score each cell by the identified PCs of variation in pseudo-bulk ATAC-seq samples, and deploy t-SNE directly onto the obtained scores. As expected, the bulk projection approach cannot distinguish MG and OC cells. 
 ```javascript
-res2_bulk <- prcomp(ref_data2_nml, center = T, retx = T)
-coeff2_bulk <- res2_bulk$rotation
+res_bulk <- prcomp(ref_data_nml, center = T, retx = T)
+coeff_bulk <- res_bulk$rotation
 set.seed(2020)
-bulk2_tsne <- Rtsne::Rtsne(t(sc_data2_nml) %*% coeff2_bulk)$Y
-bulk2_tsne <- as.data.frame(bulk2_tsne)
-colnames(bulk2_tsne) <- c('tsne1','tsne2')
-ggplot(bulk2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label2), shape = 10, position = ggplot2::position_jitter()) + labs(title="bulk projection tsne")
+bulk_tsne <- Rtsne::Rtsne(t(sc_data_nml) %*% coeff_bulk)$Y
+bulk_tsne <- as.data.frame(bulk_tsne)
+colnames(bulk_tsne) <- c('tsne1','tsne2')
+ggplot(bulk_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title="bulk projection tsne")
 ```
 ![Visualization of Bulk Projection](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_2.png)
 
@@ -108,10 +108,10 @@ Finally, we present the t-SNE visualization of latent features extracted by RA3,
 
 ```javascript
 set.seed(2020)
-H2_tsne <- Rtsne::Rtsne(t(result2$H))$Y
+H2_tsne <- Rtsne::Rtsne(t(result$H))$Y
 H2_tsne <- as.data.frame(H2_tsne)
 colnames(H2_tsne) <- c('tsne1', 'tsne2')
-ggplot(H2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label2), shape = 10, position = ggplot2::position_jitter()) + labs(title = "RA3 tsne")
+ggplot(H2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title = "RA3 tsne")
 ```
 ![Visualization of RA3](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_3.png)
 
@@ -149,7 +149,7 @@ runRA3 returns a list with estimated parameters and latent variables contained i
 
 * **Other Parameters**: **W**, **Beta**, **Gamma**, **A**, **sigma_s** are estimated essential parameters in RA3 model, **lgp** refers to the largest log posterior value when EM algorithm converges.
 
-### Downstream analysis: Visualization
+### Visualization
 
 #### Visualization of latent features obtained by PCA and bulk projection approach
 
@@ -172,7 +172,7 @@ set.seed(23)
 pca_tsne <- Rtsne::Rtsne(score_pca)$Y
 pca_tsne <- as.data.frame(pca_tsne)
 colnames(pca_tsne) <- c('tsne1','tsne2')
-ggplot(pca_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 10, position = ggplot2::position_jitter()) + labs(title = "pca tsne")
+ggplot(pca_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title = "pca tsne")
 ```
 ![Visualization of PCA](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/A_1.png)
 
@@ -185,7 +185,7 @@ set.seed(23)
 H_tsne <- Rtsne::Rtsne(t(result$H))$Y
 H_tsne <- as.data.frame(H_tsne)
 colnames(H_tsne) <- c('tsne1', 'tsne2')
-ggplot(H_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 10, position = ggplot2::position_jitter()) + labs(title = "RA3 tsne")
+ggplot(H_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title = "RA3 tsne")
 ```
 ![Visualization of RA3](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/A_3.png)
 
