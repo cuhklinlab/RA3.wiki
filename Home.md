@@ -1,15 +1,17 @@
 # RA3 on Single Cell Chromatin Accessibility Sequencing (scCAS) data guided by reference data
 
-## Installation
-You can install the released version of package RA3 from Github:
-```javascript
-devtools::install_github("cuhklinlab/RA3")
-```
+
 ## What is RA3?
 
 RA3 is a R/Bioconductor package for the integrative analysis of scCAS data, which could be used to extract effective latent features of single cells for downstream analyses such as visualization, clustering, and trajectory inference. The name RA3 refers to reference-guided analysis of scCAS data. 
 
 RA3 characterizes the high-dimensional sparse scCAS data as three components, including shared biological variation in single-cell and reference data, unique biological variation in single cells that separates distinct or rare cell types from the other cells, and other variations such as technical variation. It could use reference built from bulk ATAC-seq data, bulk DNase-seq data, an accessibility annotation tool (Chen et al., 2019), aggregated scATAC-seq data, etc. 
+
+## Installation
+You can install the released version of package RA3 from Github:
+```javascript
+devtools::install_github("cuhklinlab/RA3")
+```
 
 ## Running RA3
 
