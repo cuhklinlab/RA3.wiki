@@ -60,9 +60,9 @@ runRA3 returns a list with estimated parameters and latent variables contained i
 First we normalize data with TF-IDF by the data-preprocess function `Dataprep` of RA3:
 
 ```javascript
-data2 <- Dataprep(sc_data, ref_data)
-sc_data_nml <- data2$sc_data
-ref_data_nml <- data2$ref_data
+data_nml <- Dataprep(sc_data, ref_data)
+sc_data_nml <- data_nml$sc_data
+ref_data_nml <- data_nml$ref_data
 cell_label <- forebrain_label_mat
 ```
 
