@@ -1,7 +1,7 @@
 ## Getting Started
 
-* [Installation](https://github.com/cuhklinlab/RA3/wiki#installation)
 * [What is RA3?](https://github.com/cuhklinlab/RA3/wiki#what-is-ra3)
+* [Installation](https://github.com/cuhklinlab/RA3/wiki#installation)
 * [Running RA3](https://github.com/cuhklinlab/RA3/wiki#running-ra3)
 
 ## Tutorial with two examples
