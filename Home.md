@@ -30,7 +30,7 @@ In this example, we show a case using an established pseudo-bulk reference data 
 
 ### Input data
 
-Here we load the already established pseudo-bulk reference data *forebrain_bulk_mat* as reference data for RA3, and *forebrain_sc_mat* as scCAS count matrix. To investigate the influence of incomplete reference data, we left out MG and OC cells in constructing the pseudo-bulk reference data. As expected, the bulk projection approach cannot distinguish MG and OC cells (). The spike-and-slab prior in RA3 successfully detected the directions that lead to good separation of MG and OC cells, and RA3 led to improved separation of all the cell types.
+Here we load the already established pseudo-bulk reference data *forebrain_bulk_mat* as reference data for RA3, and *forebrain_sc_mat* as scCAS count matrix. To investigate the influence of incomplete reference data, we left out MG and OC cells in constructing the pseudo-bulk reference data. 
 
 ```javascript
 sc_data2 <- forebrain_sc_mat
@@ -78,8 +78,7 @@ ggplot(pca2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label2), shape = 
 ```
 ![Visualization of PCA](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_1.png)
 
-Then we score each cell by the identified PCs of variation in pseudo-bulk ATAC-seq samples, and deploy t-SNE directly onto the obtained scores.
-
+Then we score each cell by the identified PCs of variation in pseudo-bulk ATAC-seq samples, and deploy t-SNE directly onto the obtained scores. As expected, the bulk projection approach cannot distinguish MG and OC cells. 
 ```javascript
 res2_bulk <- prcomp(ref_data2_nml, center = T, retx = T)
 coeff2_bulk <- res2_bulk$rotation
@@ -93,7 +92,8 @@ ggplot(bulk2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label2), shape =
 
 #### Visualization of RA3
 
-Finally, we present the t-SNE visualization of latent features extracted by RA3, guided by the aggregatting single cell data.
+Finally, we present the t-SNE visualization of latent features extracted by RA3, guided by the aggregating single cell data. RA3 successfully detected the directions that lead to good separation of MG and OC cells, and RA3 led to improved separation of all the cell types.
+
 
 ```javascript
 set.seed(2020)
