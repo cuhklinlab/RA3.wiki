@@ -53,7 +53,7 @@ runRA3 returns a list with estimated parameters and latent variables contained i
 
 ### Downstream analysis: Visualization
 
-#### Visualization of latent features obtained by PCA and Bulk-projected scores
+#### Visualization of latent features obtained by PCA and bulk projection approach
 
 First we normalize data with TF-IDF by the data-preprocess function `Dataprep` of RA3:
 
@@ -149,7 +149,7 @@ runRA3 returns a list with estimated parameters and latent variables contained i
 
 ### Downstream analysis: Visualization
 
-#### Visualization of latent features obtained by PCA and Bulk-projected scores
+#### Visualization of latent features obtained by PCA and bulk projection approach
 
 First we normalize data with TF-IDF by the data-preprocess function `Dataprep` of RA3:
 
