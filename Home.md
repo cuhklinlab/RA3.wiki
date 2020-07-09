@@ -68,6 +68,15 @@ We use PCA to obtain the latent features on the normalized single-cell data, the
 
 ```javascript
 library(ggplot2)
+theme_set(theme_gray() +
+              theme(
+                axis.line = element_line(size=0.5),
+                panel.background = element_rect(fill=NA,size=rel(20)),
+                panel.grid.minor = element_line(colour = NA),
+                axis.text = element_text(size=16),
+                axis.title = element_text(size=18)
+              )
+  )
 res2_pca <- irlba::irlba(t(sc_data2_nml), nv=10)
 score2_pca <- res2_pca$u %*% diag(res2_pca$d)
 set.seed(2020)
@@ -103,6 +112,8 @@ colnames(H2_tsne) <- c('tsne1', 'tsne2')
 ggplot(H2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label2), shape = 10, position = ggplot2::position_jitter()) + labs(title = "RA3 tsne")
 ```
 ![Visualization of RA3](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_3.png)
+
+RA3 introduces a spike-and-slab setting which detects directions that lead to good separation of the cells but not the direction with large variation considering the technical variation is strong. An intuitive understanding is that the direction which separates a small number of cells from the rest more likely captures biological variation, given that the rare cell types in single-cell data are likely missing in bulk data.
 
 ## B. RA3 on scCAS data guided by abundant bulk data
 
@@ -153,15 +164,6 @@ To illustrate RA3's effectiveness, we first use PCA to obtain the latent feature
 
 ```javascript
 library(ggplot2)
-theme_set(theme_gray() +
-              theme(
-                axis.line = element_line(size=0.5),
-                panel.background = element_rect(fill=NA,size=rel(20)),
-                panel.grid.minor = element_line(colour = NA),
-                axis.text = element_text(size=16),
-                axis.title = element_text(size=18)
-              )
-  )
 res_pca <- irlba::irlba(t(sc_data_nml), nv=10)
 score_pca <- res_pca$u %*% diag(res_pca$d)
 set.seed(23)
@@ -184,8 +186,6 @@ colnames(H_tsne) <- c('tsne1', 'tsne2')
 ggplot(H_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 10, position = ggplot2::position_jitter()) + labs(title = "RA3 tsne")
 ```
 ![Visualization of RA3](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/A_3.png)
-
-RA3 introduces a spike-and-slab setting which detects directions that lead to good separation of the cells but not the direction with large variation considering the technical variation is strong. The first sparse component in spike-and-slab setting successfully detects cells of CLP, and RA3 thus achieves superior performance than other reference-guided approaches. An intuitive understanding is that the direction which separates a small number of cells from the rest more likely captures biological variation, given that the rare cell types in single-cell data are likely missing in bulk data.
 
 # References
 
