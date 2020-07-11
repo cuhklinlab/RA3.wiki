@@ -128,6 +128,7 @@ The input data should be **count matrix**. Load data:
 ```javascript
 sc_data <- donorBM0828_sc_mat
 ref_data <- donorBM0828_bulk_mat
+cell_label <- donorBM0828_label_mat
 ```
 
 ### Build model
@@ -136,7 +137,7 @@ The main parameters for running function `runRA3`:
 * **K2**, **K3** are the number of components contained in the second part ![equation](https://latex.codecogs.com/svg.latex?W_2%20%5Ctimes%20H_2) and third part ![equation](https://latex.codecogs.com/svg.latex?W_3%20%5Ctimes%20H_3) of RA3 model, the default value is set as K2 = 5, K3 = 5.
 
 ### Interpret model
-To run RA3 model, you only need to run the function `runRA3`. This chunk will take around 190 seconds on a standard MacBook Pro computer (8 GB RAM, 4 cores@2.4 GHz).
+To run RA3 model, you only need to run the function `runRA3`. This chunk will take around 270 seconds on a standard MacBook Pro computer (8 GB RAM, 4 cores@2.4 GHz).
 
 ```javascript
 set.seed(2020)
@@ -159,20 +160,42 @@ First we normalize data with TF-IDF by the data-preprocess function `Dataprep` o
 data_nml <- Dataprep(sc_data, ref_data)
 sc_data_nml <- data_nml$sc_data
 ref_data_nml <- data_nml$ref_data
-cell_label <- donorBM0828_label_mat
 ```
 
 To illustrate RA3's effectiveness, we first use PCA to obtain the latent features on the normalized single-cell data, which shows unsatisfactory performance that only slightly separates cells of CLP and MEP from the other cells. 
 
 ```javascript
 library(ggplot2)
+
+# Set color pallete same as the original study of human hematopoietic cells
+cellTypeAll_U <- c('CLP','CMP','GMP','HSC','LMPP','MEP','MPP')
+legend_cellType_color_rgb <- c("#98D9E9", "#FFC179", "#FFA300", "#00441B", "#00AF99", "#F6313E", "#46A040")
+color_map <- hash::hash(cellTypeAll_U, legend_cellType_color_rgb)
+cells_colors_rgb <- hash::values(color_map, keys=cell_label )
+
+# Set color palette, using default palletes like 'Dark2' from RColorBrewer. 
+# cellTypeAll_U <- c('CLP','CMP','GMP','HSC','LMPP','MEP','MPP')
+# legend_cellType_color_rgb <- brewer.pal(length(unique(cell_label)), name="Dark2")
+# color_map <- hash(cellTypeAll_U, legend_cellType_color_rgb)
+# cells_colors_rgb <- hash::values(color_map, keys=cell_label)
+    
+# Configuration for the plot
+theme_set(theme_gray() +
+            theme(
+              axis.line = element_line(size=0.5),
+              panel.background = element_rect(fill=NA,size=rel(20)),
+              panel.grid.minor = element_line(colour = NA),
+              axis.text = element_text(size=16),
+              axis.title = element_text(size=18)
+            )
+)
 res_pca <- irlba::irlba(t(sc_data_nml), nv=10)
 score_pca <- res_pca$u %*% diag(res_pca$d)
 set.seed(23)
 pca_tsne <- Rtsne::Rtsne(score_pca)$Y
 pca_tsne <- as.data.frame(pca_tsne)
 colnames(pca_tsne) <- c('tsne1','tsne2')
-ggplot(pca_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title = "pca tsne")
+ggplot(pca_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title = "pca tsne") + scale_color_manual(values = legend_cellType_color_rgb)
 ```
 ![Visualization of PCA](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/A_1.png)
 
@@ -185,9 +208,105 @@ set.seed(23)
 H_tsne <- Rtsne::Rtsne(t(result$H))$Y
 H_tsne <- as.data.frame(H_tsne)
 colnames(H_tsne) <- c('tsne1', 'tsne2')
-ggplot(H_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title = "RA3 tsne")
+ggplot(H_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title = "RA3 tsne") + scale_color_manual(values = legend_cellType_color_rgb)
 ```
 ![Visualization of RA3](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/A_3.png)
+
+### Cell clustering
+
+Cell clustering could be deployed on the low dimensional representation output by RA3. Function `RA3_clustering` uses package Seurat's louvain clustering method.
+
+```javascript
+Seurat_louvain <- RA3_clustering(result$H, length(unique(cell_label)))
+```
+### Downstream analysis
+
+Other than data visualization and cell clustering, the output of RA3 can also be implemented in downstream analyses including trajectory inference and motif enrichment analysis. 
+
+#### Trajectory inference
+
+We implemented Slingshot for the trajectory inference. The inputs for Slingshot include the low-dimensional representation provided by RA3 and the cluster labels obtained from RA3 +  Louvain clustering, and the output for Slingshot are the smooth curves representing the estimated cell lineages. 
+
+To do trajectory inference, one can simpily use function `RA3_TrajInf`. For documentation of this function, try `? RA3_TrajInf`. 
+
+```javascript
+trajinf <- RA3_TrajInf(result$H, Seurat_louvain, rand_seed = 22)
+```
+
+Based on the estimated curve, one can visualize the estimated cell lineages using following chunk.
+
+```javascript
+# Load necessary packages
+suppressPackageStartupMessages({
+  library(RColorBrewer)
+  library(hash)
+  library(ggplot2)
+  })
+
+# Plot cell lineage
+slingshot::plot(trajinf$tsne,pch=20,col=cells_colors_rgb ,xlab="tsne1",ylab="tsne2")
+slingshot::lines(trajinf$sds.new, lwd = 3)
+par(xpd=TRUE)
+legend( "topright",legend=cellTypeAll_U , pch=20,
+       col=legend_cellType_color_rgb, box.lty=0)
+```
+
+#### Motif enrichment analysis
+
+For the motif enrichment analysis, we first obtained the cluster labels by RA3 + Louvain clustering, and then identified the cluster-specific peaks by the hypothesis testing procedure in scABC. We selected the top 1000 peaks with the smallest p-values for each cluster, and then applied chromVAR to infer the enriched transcription factor (TF) binding motifs within these peaks. Visualization of the top 50 most variable TF binding motifs is shown.
+
+To do motif analysis, use function `RA3_motif`. This function needs peak information for scCAS data. We have *donorBM0828_peak_vec* in RA3 package as a demo, which contains peak information for scATAC-seq data donorBM0828.
+
+```javascript
+peaks <- donorBM0828_peak_vec
+louvain <- as.numeric(Seurat_louvain) 
+
+result_motif <- RA3_motif(peaks, cell_label, louvain, sc_data, cluster_peak_num=1000, motif_num=50)
+```
+
+Based on the chromVAR deviations, one can make the heatmap using following chunks.
+
+```javascript
+# Set color for the heatmap
+suppressPackageStartupMessages({
+  library(gplots) 
+  library(RColorBrewer)
+  library(hash)
+  library(vegan)
+
+})
+scalebluered <- colorRampPalette(c("blue", "white", "red"), space = "rgb")(256)
+cols = brewer.pal(7, "Dark2")[1:7]
+rowcols_louvain = cols[as.numeric(Seurat_louvain) ]  
+rowcols_louvain = rowcols_louvain[result_motif$metaDataInd]
+
+cellTypeAll_U <- c('CLP','CMP','GMP','HSC','LMPP','MEP','MPP')
+legend_cellType_color_rgb <- c("#98D9E9", "#FFC179", "#FFA300", "#00441B", "#00AF99", "#F6313E", "#46A040")
+color_map <- hash(cellTypeAll_U, legend_cellType_color_rgb)
+cells_colors_rgb <- hash::values(color_map, keys=cell_label)
+cells_colors_rgb = cells_colors_rgb[result_motif$metaDataInd]
+label = cellTypeAll_U
+
+d = vegdist(result_motif$top_devs, method = "euclidean", na.rm = TRUE)
+col.clus = hclust(d, "centroid")
+```
+
+Plot the heatmap using estimated labels.
+
+```javascript
+heatmap.2(t(result_motif$top_devs), dendrogram='column', Rowv=FALSE, Colv=as.dendrogram(col.clus), trace='none', col = scalebluered, density.info = "none", RowSideColors = cells_colors_rgb, margin = c(10, 1))
+legend("bottomleft", legend = label, 
+       col = legend_cellType_color_rgb, border=FALSE, bty="n", y.intersp = 0.7, cex=0.7, pch = 15)
+```
+
+Plot the heatmap using true labels.
+
+```javascript
+# Plot using true labels
+heatmap.2(t(result_motif$top_devs), dendrogram='column', Rowv=FALSE, Colv=as.dendrogram(col.clus), trace='none', col = scalebluered, density.info = "none", RowSideColors = rowcols_louvain, margin = c(10, 1))
+legend("bottomleft", legend = c(paste0("cluster ", 1:7)), 
+       col = cols, border=FALSE, bty="n", y.intersp = 0.7, cex=0.7, pch = 15)
+```
 
 # References
 
