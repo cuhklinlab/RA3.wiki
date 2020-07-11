@@ -305,10 +305,9 @@ legend("bottomleft", legend = label,
 ```
 ![Visualization of motif analysis using true labels](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/heat_1.png)
 
-Plot the heatmap using true labels.
+Plot the heatmap using estimated labels.
 
 ```r
-# Plot using estimated labels
 heatmap.2(t(result_motif$top_devs), dendrogram='column', Rowv=FALSE, Colv=as.dendrogram(col.clus), trace='none', col = scalebluered, density.info = "none", RowSideColors = rowcols_louvain, margin = c(10, 1))
 legend("bottomleft", legend = c(paste0("cluster ", 1:7)), 
        col = cols, border=FALSE, bty="n", y.intersp = 0.7, cex=0.7, pch = 15)
