@@ -131,13 +131,9 @@ ref_data <- donorBM0828_bulk_mat
 cell_label <- donorBM0828_label_mat
 ```
 
-### Build model
-The main parameters for running function `runRA3`:
+### Build model and interpret model
 
-* **K2**, **K3** are the number of components contained in the second part ![equation](https://latex.codecogs.com/svg.latex?W_2%20%5Ctimes%20H_2) and third part ![equation](https://latex.codecogs.com/svg.latex?W_3%20%5Ctimes%20H_3) of RA3 model, the default value is set as K2 = 5, K3 = 5.
-
-### Interpret model
-To run RA3 model, you only need to run the function `runRA3`. This chunk will take around 270 seconds on a standard MacBook Pro computer (8 GB RAM, 4 cores@2.4 GHz).
+We use `runRA3()` to establish the model with input data: forebrain_sc_mat, forebrain_bulk_mat and default parameters: K2 = 5, K3 = 5. This chunk will take around 270 seconds on a standard MacBook Pro computer (8 GB RAM, 4 cores@2.4 GHz).
 
 ```r
 set.seed(2020)
