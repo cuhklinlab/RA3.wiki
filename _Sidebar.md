@@ -13,7 +13,7 @@
 
 * [B. RA3 on scCAS data guided by abundant bulk data](https://github.com/cuhklinlab/RA3/wiki#b-ra3-on-scCAS-data-guided-by-abundant-bulk-data)
   * [Input data](https://github.com/cuhklinlab/RA3/wiki#input-data-1)
-  * [Build and interpret model](https://github.com/cuhklinlab/RA3/wiki#build-and-interpret-model)
+  * [Build and interpret model](https://github.com/cuhklinlab/RA3/wiki#build-and-interpret-model-1)
   * [Downstream analysis: Visualization](https://github.com/cuhklinlab/RA3/wiki#downstream-analysis-visualization-1)
 
 * [Reference](https://github.com/cuhklinlab/RA3/wiki#references)
