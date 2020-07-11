@@ -131,7 +131,7 @@ ref_data <- donorBM0828_bulk_mat
 cell_label <- donorBM0828_label_mat
 ```
 
-### Build model and interpret model
+### Build and interpret model
 
 We use `runRA3()` to establish the model with input data: forebrain_sc_mat, forebrain_bulk_mat and default parameters: K2 = 5, K3 = 5. This chunk will take around 270 seconds on a standard MacBook Pro computer (8 GB RAM, 4 cores@2.4 GHz).
 
