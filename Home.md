@@ -296,24 +296,24 @@ d = vegdist(result_motif$top_devs, method = "euclidean", na.rm = TRUE)
 col.clus = hclust(d, "centroid")
 ```
 
-Plot the heatmap using estimated labels.
+Plot the heatmap using true labels.
 
 ```r
 heatmap.2(t(result_motif$top_devs), dendrogram='column', Rowv=FALSE, Colv=as.dendrogram(col.clus), trace='none', col = scalebluered, density.info = "none", RowSideColors = cells_colors_rgb, margin = c(10, 1))
 legend("bottomleft", legend = label, 
        col = legend_cellType_color_rgb, border=FALSE, bty="n", y.intersp = 0.7, cex=0.7, pch = 15)
 ```
-![Visualization of motif analysis using estimated labels](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/heat_1.png)
+![Visualization of motif analysis using true labels](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/heat_1.png)
 
 Plot the heatmap using true labels.
 
 ```r
-# Plot using true labels
+# Plot using estimated labels
 heatmap.2(t(result_motif$top_devs), dendrogram='column', Rowv=FALSE, Colv=as.dendrogram(col.clus), trace='none', col = scalebluered, density.info = "none", RowSideColors = rowcols_louvain, margin = c(10, 1))
 legend("bottomleft", legend = c(paste0("cluster ", 1:7)), 
        col = cols, border=FALSE, bty="n", y.intersp = 0.7, cex=0.7, pch = 15)
 ```
-![Visualization of motif analysis using true labels](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/heat_2.png)
+![Visualization of motif analysis using estimated labels](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/heat_2.png)
 
 # References
 
