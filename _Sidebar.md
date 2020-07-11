@@ -15,5 +15,9 @@
   * [Input data](https://github.com/cuhklinlab/RA3/wiki#input-data-1)
   * [Build and interpret model](https://github.com/cuhklinlab/RA3/wiki#build-and-interpret-model-1)
   * [Downstream analysis: Visualization](https://github.com/cuhklinlab/RA3/wiki#downstream-analysis-visualization-1)
+  * [Cell clustering](https://github.com/cuhklinlab/RA3/wiki#cell-clustering)
+  * [Downstream analysis](https://github.com/cuhklinlab/RA3/wiki#downstream-analysis)
+    *[Trajectory inference](https://github.com/cuhklinlab/RA3/wiki#trajectory-analysis)
+    *[Motif enrichment analysis](https://github.com/cuhklinlab/RA3/wiki#motif-enrichment-analysis)
 
 * [Reference](https://github.com/cuhklinlab/RA3/wiki#references)
