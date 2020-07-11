@@ -162,18 +162,20 @@ sc_data_nml <- data_nml$sc_data
 ref_data_nml <- data_nml$ref_data
 ```
 
-To illustrate RA3's effectiveness, we first use PCA to obtain the latent features on the normalized single-cell data, which shows unsatisfactory performance that only slightly separates cells of CLP and MEP from the other cells. 
+To illustrate RA3's effectiveness, we first use PCA to obtain the latent features on the normalized single-cell data, which shows unsatisfactory performance that only slightly separates cells of CLP and MEP from the other cells.
 
-```javascript
+This step is to set the color palette for the visualization plots. Here we use the colors specified in the original study of human hematopoietic cells. One may choose to use default palettes for other datasets.
+
+```r
 library(ggplot2)
 
-# Set color pallete same as the original study of human hematopoietic cells
+# Set color palette same as the original study of human hematopoietic cells
 cellTypeAll_U <- c('CLP','CMP','GMP','HSC','LMPP','MEP','MPP')
 legend_cellType_color_rgb <- c("#98D9E9", "#FFC179", "#FFA300", "#00441B", "#00AF99", "#F6313E", "#46A040")
 color_map <- hash::hash(cellTypeAll_U, legend_cellType_color_rgb)
 cells_colors_rgb <- hash::values(color_map, keys=cell_label )
 
-# Set color palette, using default palletes like 'Dark2' from RColorBrewer. 
+# Set color palette, using default palettes like 'Dark2' from RColorBrewer. 
 # cellTypeAll_U <- c('CLP','CMP','GMP','HSC','LMPP','MEP','MPP')
 # legend_cellType_color_rgb <- brewer.pal(length(unique(cell_label)), name="Dark2")
 # color_map <- hash(cellTypeAll_U, legend_cellType_color_rgb)
@@ -189,6 +191,11 @@ theme_set(theme_gray() +
               axis.title = element_text(size=18)
             )
 )
+```
+
+Deploy PCA on the normalized single-cell data:
+
+```javascript
 res_pca <- irlba::irlba(t(sc_data_nml), nv=10)
 score_pca <- res_pca$u %*% diag(res_pca$d)
 set.seed(23)
