@@ -37,6 +37,7 @@ Here we load the already established pseudo-bulk reference data *forebrain_bulk_
 ```r
 sc_data <- forebrain_sc_mat
 ref_data <- forebrain_bulk_mat
+cell_label <- forebrain_label_mat
 ```
 ### Build and interpret model
 
@@ -63,7 +64,6 @@ First we normalize data with TF-IDF by the data-preprocess function `Dataprep` o
 data_nml <- Dataprep(sc_data, ref_data)
 sc_data_nml <- data_nml$sc_data
 ref_data_nml <- data_nml$ref_data
-cell_label <- forebrain_label_mat
 ```
 
 We use PCA to obtain the latent features on the normalized single-cell data, the t-SNE visualization is displayed by following:
@@ -79,25 +79,19 @@ theme_set(theme_gray() +
                 axis.title = element_text(size=18)
               )
   )
-res_pca <- irlba::irlba(t(sc_data_nml), nv=10)
-score_pca <- res_pca$u %*% diag(res_pca$d)
-set.seed(2020)
-pca_tsne <- Rtsne::Rtsne(score_pca)$Y
-pca_tsne <- as.data.frame(pca_tsne)
-colnames(pca_tsne) <- c('tsne1','tsne2')
+
+pca_tsne <- RA3_pcatsne(sc_data_nml, rand_seed=2020)
+
 ggplot(pca_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title = "pca tsne")
 ```
 ![Visualization of PCA](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_1.png)
 
 Then we score each cell by the identified PCs of variation in pseudo-bulk ATAC-seq samples, and deploy t-SNE directly onto the obtained scores. As expected, the bulk projection approach cannot distinguish MG and OC cells. 
+
 ```r
-res_bulk <- prcomp(ref_data_nml, center = T, retx = T)
-coeff_bulk <- res_bulk$rotation
-set.seed(2020)
-bulk_tsne <- Rtsne::Rtsne(t(sc_data_nml) %*% coeff_bulk)$Y
-bulk_tsne <- as.data.frame(bulk_tsne)
-colnames(bulk_tsne) <- c('tsne1','tsne2')
-ggplot(bulk_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title="bulk projection tsne")
+bulk_tsne <- RA3_RefProj(ref_data_nml,sc_data_nml)
+
+gplot(bulk_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title="bulk projection tsne")
 ```
 ![Visualization of Bulk Projection](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_2.png)
 
@@ -192,12 +186,8 @@ theme_set(theme_gray() +
 Deploy PCA on the normalized single-cell data:
 
 ```r
-res_pca <- irlba::irlba(t(sc_data_nml), nv=10)
-score_pca <- res_pca$u %*% diag(res_pca$d)
-set.seed(23)
-pca_tsne <- Rtsne::Rtsne(score_pca)$Y
-pca_tsne <- as.data.frame(pca_tsne)
-colnames(pca_tsne) <- c('tsne1','tsne2')
+pca_tsne <- RA3_pcatsne(sc_data_nml, rand_seed=2020)
+
 ggplot(pca_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title = "pca tsne") + scale_color_manual(values = legend_cellType_color_rgb)
 ```
 ![Visualization of PCA](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/A_1.png)
@@ -207,7 +197,7 @@ ggplot(pca_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20
 We use a t-SNE for visualization of the RA3-obtained latent features ![equation](https://latex.codecogs.com/svg.latex?H).
 
 ```r
-set.seed(23)
+set.seed(2020)
 H_tsne <- Rtsne::Rtsne(t(result$H))$Y
 H_tsne <- as.data.frame(H_tsne)
 colnames(H_tsne) <- c('tsne1', 'tsne2')
@@ -233,7 +223,7 @@ We implemented Slingshot[3] for the trajectory inference. The inputs for Slingsh
 To do trajectory inference, one can simpily use function `RA3_TrajInf`. For documentation of this function, try `? RA3_TrajInf`. 
 
 ```r
-trajinf <- RA3_TrajInf(result$H, Seurat_louvain, rand_seed = 22)
+trajinf <- RA3_TrajInf(result$H, Seurat_louvain, rand_seed = 2020)
 ```
 
 Based on the estimated curve, one can visualize the estimated cell lineages using following chunk.
