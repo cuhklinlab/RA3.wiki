@@ -9,7 +9,7 @@ RA3 characterizes the high-dimensional sparse scCAS data as three components, in
 
 ## Installation
 You can install the released version of package RA3 from Github:
-```javascript
+```r
 devtools::install_github("cuhklinlab/RA3")
 ```
 
@@ -19,7 +19,7 @@ In this vignette, we will show two example using RA3 for integrative analysis. R
 
 First, load package RA3:
 
-```javascript
+```r
 library(RA3)
 ```
 
@@ -34,7 +34,7 @@ In this example, we show a case using an established pseudo-bulk reference data 
 
 Here we load the already established pseudo-bulk reference data *forebrain_bulk_mat* as reference data for RA3, and *forebrain_sc_mat* as scCAS count matrix. To investigate the influence of incomplete reference data, we left out MG and OC cells in constructing the pseudo-bulk reference data. 
 
-```javascript
+```r
 sc_data <- forebrain_sc_mat
 ref_data <- forebrain_bulk_mat
 ```
@@ -42,7 +42,7 @@ ref_data <- forebrain_bulk_mat
 
 We use `runRA3()` to establish the model with input data: *forebrain_sc_mat*, *forebrain_bulk_mat* and default parameters: K2 = 5, K3 = 5. This chunk will take around 60 seconds on a standard MacBook Pro computer (8 GB RAM, 4 cores@2.4 GHz).
 
-```javascript
+```r
 set.seed(2020)
 result <- runRA3(sc_data, ref_data)
 ```
@@ -59,7 +59,7 @@ runRA3 returns a list with estimated parameters and latent variables contained i
 
 First we normalize data with TF-IDF by the data-preprocess function `Dataprep` of RA3:
 
-```javascript
+```r
 data_nml <- Dataprep(sc_data, ref_data)
 sc_data_nml <- data_nml$sc_data
 ref_data_nml <- data_nml$ref_data
@@ -68,7 +68,7 @@ cell_label <- forebrain_label_mat
 
 We use PCA to obtain the latent features on the normalized single-cell data, the t-SNE visualization is displayed by following:
 
-```javascript
+```r
 library(ggplot2)
 theme_set(theme_gray() +
               theme(
@@ -90,7 +90,7 @@ ggplot(pca_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20
 ![Visualization of PCA](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_1.png)
 
 Then we score each cell by the identified PCs of variation in pseudo-bulk ATAC-seq samples, and deploy t-SNE directly onto the obtained scores. As expected, the bulk projection approach cannot distinguish MG and OC cells. 
-```javascript
+```r
 res_bulk <- prcomp(ref_data_nml, center = T, retx = T)
 coeff_bulk <- res_bulk$rotation
 set.seed(2020)
@@ -106,7 +106,7 @@ ggplot(bulk_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 2
 Finally, we present the t-SNE visualization of latent features extracted by RA3, guided by the aggregating single cell data. RA3 successfully detected the directions that lead to good separation of MG and OC cells, and RA3 led to improved separation of all the cell types.
 
 
-```javascript
+```r
 set.seed(2020)
 H2_tsne <- Rtsne::Rtsne(t(result$H))$Y
 H2_tsne <- as.data.frame(H2_tsne)
@@ -125,7 +125,7 @@ In this example we want to show RA3 could take advantages of abundant bulk data.
 
 The input data should be **count matrix**. Load data:
 
-```javascript
+```r
 sc_data <- donorBM0828_sc_mat
 ref_data <- donorBM0828_bulk_mat
 cell_label <- donorBM0828_label_mat
@@ -139,7 +139,7 @@ The main parameters for running function `runRA3`:
 ### Interpret model
 To run RA3 model, you only need to run the function `runRA3`. This chunk will take around 270 seconds on a standard MacBook Pro computer (8 GB RAM, 4 cores@2.4 GHz).
 
-```javascript
+```r
 set.seed(2020)
 result <- runRA3(sc_data, ref_data)
 ```
@@ -156,7 +156,7 @@ runRA3 returns a list with estimated parameters and latent variables contained i
 
 First we normalize data with TF-IDF by the data-preprocess function `Dataprep` of RA3:
 
-```javascript
+```r
 data_nml <- Dataprep(sc_data, ref_data)
 sc_data_nml <- data_nml$sc_data
 ref_data_nml <- data_nml$ref_data
@@ -195,7 +195,7 @@ theme_set(theme_gray() +
 
 Deploy PCA on the normalized single-cell data:
 
-```javascript
+```r
 res_pca <- irlba::irlba(t(sc_data_nml), nv=10)
 score_pca <- res_pca$u %*% diag(res_pca$d)
 set.seed(23)
@@ -210,7 +210,7 @@ ggplot(pca_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20
 
 We use a t-SNE for visualization of the RA3-obtained latent features ![equation](https://latex.codecogs.com/svg.latex?H).
 
-```javascript
+```r
 set.seed(23)
 H_tsne <- Rtsne::Rtsne(t(result$H))$Y
 H_tsne <- as.data.frame(H_tsne)
@@ -223,7 +223,7 @@ ggplot(H_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, 
 
 Cell clustering could be deployed on the low dimensional representation output by RA3. Function `RA3_clustering` uses package Seurat's louvain clustering method.
 
-```javascript
+```r
 Seurat_louvain <- RA3_clustering(result$H, length(unique(cell_label)))
 ```
 ### Downstream analysis
@@ -236,13 +236,13 @@ We implemented Slingshot[3] for the trajectory inference. The inputs for Slingsh
 
 To do trajectory inference, one can simpily use function `RA3_TrajInf`. For documentation of this function, try `? RA3_TrajInf`. 
 
-```javascript
+```r
 trajinf <- RA3_TrajInf(result$H, Seurat_louvain, rand_seed = 22)
 ```
 
 Based on the estimated curve, one can visualize the estimated cell lineages using following chunk.
 
-```javascript
+```r
 # Load necessary packages
 suppressPackageStartupMessages({
   library(RColorBrewer)
@@ -266,7 +266,7 @@ For the motif enrichment analysis, we first obtained the cluster labels by RA3 +
 
 To do motif analysis, use function `RA3_motif`. This function needs peak information for scCAS data. We have *donorBM0828_peak_vec* in RA3 package as a demo, which contains peak information for scATAC-seq data donorBM0828.
 
-```javascript
+```r
 peaks <- donorBM0828_peak_vec
 louvain <- as.numeric(Seurat_louvain) 
 
@@ -275,7 +275,7 @@ result_motif <- RA3_motif(peaks, cell_label, louvain, sc_data, cluster_peak_num=
 
 Based on the chromVAR deviations, one can make the heatmap using following chunks.
 
-```javascript
+```r
 # Set color for the heatmap
 suppressPackageStartupMessages({
   library(gplots) 
@@ -302,7 +302,7 @@ col.clus = hclust(d, "centroid")
 
 Plot the heatmap using estimated labels.
 
-```javascript
+```r
 heatmap.2(t(result_motif$top_devs), dendrogram='column', Rowv=FALSE, Colv=as.dendrogram(col.clus), trace='none', col = scalebluered, density.info = "none", RowSideColors = cells_colors_rgb, margin = c(10, 1))
 legend("bottomleft", legend = label, 
        col = legend_cellType_color_rgb, border=FALSE, bty="n", y.intersp = 0.7, cex=0.7, pch = 15)
@@ -311,7 +311,7 @@ legend("bottomleft", legend = label,
 
 Plot the heatmap using true labels.
 
-```javascript
+```r
 # Plot using true labels
 heatmap.2(t(result_motif$top_devs), dendrogram='column', Rowv=FALSE, Colv=as.dendrogram(col.clus), trace='none', col = scalebluered, density.info = "none", RowSideColors = rowcols_louvain, margin = c(10, 1))
 legend("bottomleft", legend = c(paste0("cluster ", 1:7)), 
