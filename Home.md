@@ -5,7 +5,7 @@
 
 RA3 is a R/Bioconductor package for the integrative analysis of scCAS data, which could be used to extract effective latent features of single cells for downstream analyses such as visualization, clustering, and trajectory inference. The name RA3 refers to reference-guided analysis of scCAS data. 
 
-RA3 characterizes the high-dimensional sparse scCAS data as three components, including shared biological variation in single-cell and reference data, unique biological variation in single cells that separates distinct or rare cell types from the other cells, and other variations such as technical variation. It could use reference built from bulk ATAC-seq data, bulk DNase-seq data, an accessibility annotation tool (Chen et al., 2019), aggregated scATAC-seq data, etc. 
+RA3 characterizes the high-dimensional sparse scCAS data as three components, including shared biological variation in single-cell and reference data, unique biological variation in single cells that separates distinct or rare cell types from the other cells, and other variations such as technical variation. It could use reference built from bulk ATAC-seq data, bulk DNase-seq data, an accessibility annotation tool (Chen et al., 2019[1]), aggregated scATAC-seq data, etc. 
 
 ## Installation
 You can install the released version of package RA3 from Github:
@@ -119,7 +119,7 @@ RA3 introduces a spike-and-slab setting which detects directions that lead to go
 
 ## B. RA3 on scCAS data guided by abundant bulk data
 
-In this example we want to show RA3 could take advantages of abundant bulk data. Here we use scCAS count matrix *donorBM0828_sc_mat* and reference data  *donorBM0828_bulk_mat* included by package RA3. The scCAS data are collected human hematopoietic cells with donor code “BM0828” from the Bone marrow dataset presented in Buenrostro et al., 2018, and bulk data refers to the bulk hematopoietic ATAC-seq samples including all relevant cell lines.
+In this example we want to show RA3 could take advantages of abundant bulk data. Here we use scCAS count matrix *donorBM0828_sc_mat* and reference data  *donorBM0828_bulk_mat* included by package RA3. The scCAS data are collected human hematopoietic cells with donor code “BM0828” from the Bone marrow dataset presented in Buenrostro et al., 2018[2], and bulk data refers to the bulk hematopoietic ATAC-seq samples including all relevant cell lines.
 
 ### Input data
 
@@ -225,7 +225,7 @@ Other than data visualization and cell clustering, the output of RA3 can also be
 
 #### Trajectory inference
 
-We implemented Slingshot for the trajectory inference. The inputs for Slingshot include the low-dimensional representation provided by RA3 and the cluster labels obtained from RA3 +  Louvain clustering, and the output for Slingshot are the smooth curves representing the estimated cell lineages. 
+We implemented Slingshot[3] for the trajectory inference. The inputs for Slingshot include the low-dimensional representation provided by RA3 and the cluster labels obtained from RA3 +  Louvain clustering, and the output for Slingshot are the smooth curves representing the estimated cell lineages. 
 
 To do trajectory inference, one can simpily use function `RA3_TrajInf`. For documentation of this function, try `? RA3_TrajInf`. 
 
@@ -250,10 +250,12 @@ par(xpd=TRUE)
 legend( "topright",legend=cellTypeAll_U , pch=20,
        col=legend_cellType_color_rgb, box.lty=0)
 ```
+![Visualization of Trajectory Inference](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/traj.png)
+
 
 #### Motif enrichment analysis
 
-For the motif enrichment analysis, we first obtained the cluster labels by RA3 + Louvain clustering, and then identified the cluster-specific peaks by the hypothesis testing procedure in scABC. We selected the top 1000 peaks with the smallest p-values for each cluster, and then applied chromVAR to infer the enriched transcription factor (TF) binding motifs within these peaks. Visualization of the top 50 most variable TF binding motifs is shown.
+For the motif enrichment analysis, we first obtained the cluster labels by RA3 + Louvain clustering, and then identified the cluster-specific peaks by the hypothesis testing procedure in scABC[4]. We selected the top 1000 peaks with the smallest p-values for each cluster, and then applied chromVAR[5] to infer the enriched transcription factor (TF) binding motifs within these peaks. Visualization of the top 50 most variable TF binding motifs is shown.
 
 To do motif analysis, use function `RA3_motif`. This function needs peak information for scCAS data. We have *donorBM0828_peak_vec* in RA3 package as a demo, which contains peak information for scATAC-seq data donorBM0828.
 
@@ -298,6 +300,7 @@ heatmap.2(t(result_motif$top_devs), dendrogram='column', Rowv=FALSE, Colv=as.den
 legend("bottomleft", legend = label, 
        col = legend_cellType_color_rgb, border=FALSE, bty="n", y.intersp = 0.7, cex=0.7, pch = 15)
 ```
+![Visualization of motif analysis using estimated labels](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/heat_1.png)
 
 Plot the heatmap using true labels.
 
@@ -307,6 +310,7 @@ heatmap.2(t(result_motif$top_devs), dendrogram='column', Rowv=FALSE, Colv=as.den
 legend("bottomleft", legend = c(paste0("cluster ", 1:7)), 
        col = cols, border=FALSE, bty="n", y.intersp = 0.7, cex=0.7, pch = 15)
 ```
+![Visualization of motif analysis using true labels](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/heat_2.png)
 
 # References
 
@@ -314,5 +318,9 @@ legend("bottomleft", legend = c(paste0("cluster ", 1:7)),
 
 2. Buenrostro, J. D. et al. Integrated single-cell analysis maps the continuous regulatory landscape of human hematopoietic differentiation. Cell 173, 1535–1548 e16 (2018).
 
+3. Street, K. et al. Slingshot: cell lineage and pseudotime inference for single-cell transcriptomics. BMC genomics 19, 477 (2018).
 
+4. Zamanighomi, M. et al. Unsupervised clustering and epigenetic classification of single cells. Nat Commun 9, 2410 (2018).
+
+5. Schep, A. N., Wu, B., Buenrostro, J. D. & Greenleaf, W. J. chromvar: inferring transcription-factor-associated accessibility from single-cell epigenomic data. Nature methods 14, 975–978 (2017).
 
