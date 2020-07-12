@@ -17,5 +17,7 @@
   * [Visualization](https://github.com/cuhklinlab/RA3/wiki#visualization-1)
   * [Cell clustering](https://github.com/cuhklinlab/RA3/wiki#cell-clustering)
   * [Downstream analysis](https://github.com/cuhklinlab/RA3/wiki#downstream-analysis)
-    
+
+* [SessionInfo](https://github.com/cuhklinlab/RA3/wiki#sessioninfo)
+
 * [Reference](https://github.com/cuhklinlab/RA3/wiki#references)
