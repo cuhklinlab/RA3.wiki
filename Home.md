@@ -243,7 +243,6 @@ par(xpd=TRUE)
 legend( "topright",legend=cellTypeAll_U , pch=20,
        col=legend_cellType_color_rgb, box.lty=0)
 ```
-![Visualization of Trajectory Inference](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/traj.png)
 
 
 #### Motif enrichment analysis
