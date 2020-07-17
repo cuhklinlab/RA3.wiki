@@ -84,7 +84,7 @@ pca_tsne <- RA3_pcatsne(sc_data_nml, rand_seed=2020)
 
 ggplot(pca_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title = "pca tsne")
 ```
-![Visualization of PCA](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_1.png)
+![Visualization of PCA](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/A_pca.png)
 
 Then we score each cell by the identified PCs of variation in pseudo-bulk ATAC-seq samples, and deploy t-SNE directly onto the obtained scores. As expected, the bulk projection approach cannot distinguish MG and OC cells. 
 
@@ -93,7 +93,7 @@ bulk_tsne <- RA3_RefProj(ref_data_nml,sc_data_nml)
 
 gplot(bulk_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title="bulk projection tsne")
 ```
-![Visualization of Bulk Projection](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_2.png)
+![Visualization of Bulk Projection](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/A_bulk.png)
 
 #### Visualization of RA3
 
@@ -107,7 +107,7 @@ H2_tsne <- as.data.frame(H2_tsne)
 colnames(H2_tsne) <- c('tsne1', 'tsne2')
 ggplot(H2_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title = "RA3 tsne")
 ```
-![Visualization of RA3](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_3.png)
+![Visualization of RA3](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/A_RA3.png)
 
 RA3 introduces a spike-and-slab setting which detects directions that lead to good separation of the cells but not the direction with large variation considering the technical variation is strong. An intuitive understanding is that the direction which separates a small number of cells from the rest more likely captures biological variation, given that the rare cell types in single-cell data are likely missing in bulk data.
 
@@ -190,7 +190,7 @@ pca_tsne <- RA3_pcatsne(sc_data_nml, rand_seed=2020)
 
 ggplot(pca_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title = "pca tsne") + scale_color_manual(values = legend_cellType_color_rgb)
 ```
-![Visualization of PCA](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/A_1.png)
+![Visualization of PCA](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_pca.png)
 
 #### Visualization of RA3
 
@@ -203,7 +203,7 @@ H_tsne <- as.data.frame(H_tsne)
 colnames(H_tsne) <- c('tsne1', 'tsne2')
 ggplot(H_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title = "RA3 tsne") + scale_color_manual(values = legend_cellType_color_rgb)
 ```
-![Visualization of RA3](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/A_3.png)
+![Visualization of RA3](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/B_RA3.png)
 
 ### Cell clustering
 
@@ -243,7 +243,7 @@ par(xpd=TRUE)
 legend( "topright",legend=cellTypeAll_U , pch=20,
        col=legend_cellType_color_rgb, box.lty=0)
 ```
-
+![Visualization of RA3](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/traj.png)
 
 #### Motif enrichment analysis
 
