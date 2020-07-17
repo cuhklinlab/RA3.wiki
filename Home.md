@@ -8,11 +8,29 @@ RA3 is a R/Bioconductor package for the integrative analysis of scCAS data, whic
 RA3 characterizes the high-dimensional sparse scCAS data as three components, including shared biological variation in single-cell and reference data, unique biological variation in single cells that separates distinct or rare cell types from the other cells, and other variations such as technical variation. It could use reference built from bulk ATAC-seq data, bulk DNase-seq data, an accessibility annotation tool (Chen et al., 2019[1]), aggregated scATAC-seq data, etc. 
 
 ## Installation
-You can install the released version of package RA3 from Github:
+Install the released version of RA3 package using devtools from Github:
 ```r
+install.packages("devtools")
 devtools::install_github("cuhklinlab/RA3")
 ```
 
+Package Seurat is needed for current version of RA3. Install Seurat using the following chunk, or check [here](https://satijalab.org/seurat/install.html).
+```r
+# Enter commands in R (or R studio, if installed)
+install.packages('Seurat')
+```
+
+### Troubleshooting dependencies
+At this point, there might be some missing dependencies from CRAN or Bioconductor. 
+
+To install missing dependencies from Bioconductor, use the following chunk:
+```r
+if (!requireNamespace("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+BiocManager::install(c('chromVAR', 'motifmatchr', 'SummarizedExperiment', 'BSgenome.Hsapiens.UCSC.hg19', 'slingshot')) 
+```
+
+It will take a few minutes to install the RA3 package, mainly for preparing the embedded demo-data. 
 ## Running RA3
 
 In this vignette, we will show two example using RA3 for integrative analysis. Running RA3 uses main function `runRA3`.
