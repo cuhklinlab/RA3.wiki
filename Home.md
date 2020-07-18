@@ -162,7 +162,7 @@ runRA3 returns a list with estimated parameters and latent variables contained i
 
 **Note: To fully run this tutorial, some packages are suggested to be installed using following chunk:**
 ```r
-install.packages(c('vegan','hash'))
+install.packages(c("vegan", "hash", "RColorBrewer","gplots"))
 ```
 
 #### Visualization of latent features obtained by PCA and bulk projection approach
