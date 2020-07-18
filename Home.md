@@ -160,7 +160,7 @@ runRA3 returns a list with estimated parameters and latent variables contained i
 
 ### Visualization
 
-Note: To fully run this tutorial, some packages are suggested to be installed using following chunk:
+**Note: To fully run this tutorial, some packages are suggested to be installed using following chunk:**
 ```r
 install.packages(c('vegan','hash'))
 ```
