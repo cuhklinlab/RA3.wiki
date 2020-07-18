@@ -109,7 +109,7 @@ Then we score each cell by the identified PCs of variation in pseudo-bulk ATAC-s
 ```r
 bulk_tsne <- RA3_RefProj(ref_data_nml,sc_data_nml)
 
-gplot(bulk_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title="bulk projection tsne")
+ggplot(bulk_tsne) + geom_point(aes(tsne1, tsne2, colour = cell_label), shape = 20, position = ggplot2::position_jitter()) + labs(title="bulk projection tsne")
 ```
 ![Visualization of Bulk Projection](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/A_bulk.png)
 
@@ -160,6 +160,11 @@ runRA3 returns a list with estimated parameters and latent variables contained i
 
 ### Visualization
 
+Note: To fully run this tutorial, some packages are suggested to be installed using following chunk:
+```r
+install.packages(c('vegan','hash'))
+```
+
 #### Visualization of latent features obtained by PCA and bulk projection approach
 
 First we normalize data with TF-IDF by the data-preprocess function `Dataprep` of RA3:
@@ -185,8 +190,8 @@ cells_colors_rgb <- hash::values(color_map, keys=cell_label )
 
 # Set color palette, using default palettes like 'Dark2' from RColorBrewer. 
 # cellTypeAll_U <- c('CLP','CMP','GMP','HSC','LMPP','MEP','MPP')
-# legend_cellType_color_rgb <- brewer.pal(length(unique(cell_label)), name="Dark2")
-# color_map <- hash(cellTypeAll_U, legend_cellType_color_rgb)
+# legend_cellType_color_rgb <- RColorBrewer::brewer.pal(length(unique(cell_label)), name="Dark2")
+# color_map <- hash::hash(cellTypeAll_U, legend_cellType_color_rgb)
 # cells_colors_rgb <- hash::values(color_map, keys=cell_label)
     
 # Configuration for the plot
@@ -247,18 +252,11 @@ trajinf <- RA3_TrajInf(result$H, Seurat_louvain, rand_seed = 2020)
 Based on the estimated curve, one can visualize the estimated cell lineages using following chunk.
 
 ```r
-# Load necessary packages
-suppressPackageStartupMessages({
-  library(RColorBrewer)
-  library(hash)
-  library(ggplot2)
-  })
-
 # Plot cell lineage
 slingshot::plot(trajinf$tsne,pch=20,col=cells_colors_rgb ,xlab="tsne1",ylab="tsne2")
 slingshot::lines(trajinf$sds.new, lwd = 3)
 par(xpd=TRUE)
-legend( "topright",legend=cellTypeAll_U , pch=20,
+legend( "bottomleft",legend=cellTypeAll_U , pch=20,
        col=legend_cellType_color_rgb, box.lty=0)
 ```
 ![Visualization of RA3](https://github.com/cuhklinlab/RA3/blob/master/doc/figs/traj.png)
@@ -283,9 +281,7 @@ Based on the chromVAR deviations, one can make the heatmap using following chunk
 suppressPackageStartupMessages({
   library(gplots) 
   library(RColorBrewer)
-  library(hash)
   library(vegan)
-
 })
 scalebluered <- colorRampPalette(c("blue", "white", "red"), space = "rgb")(256)
 cols = brewer.pal(7, "Dark2")[1:7]
@@ -294,7 +290,7 @@ rowcols_louvain = rowcols_louvain[result_motif$metaDataInd]
 
 cellTypeAll_U <- c('CLP','CMP','GMP','HSC','LMPP','MEP','MPP')
 legend_cellType_color_rgb <- c("#98D9E9", "#FFC179", "#FFA300", "#00441B", "#00AF99", "#F6313E", "#46A040")
-color_map <- hash(cellTypeAll_U, legend_cellType_color_rgb)
+color_map <- hash::hash(cellTypeAll_U, legend_cellType_color_rgb)
 cells_colors_rgb <- hash::values(color_map, keys=cell_label)
 cells_colors_rgb = cells_colors_rgb[result_motif$metaDataInd]
 label = cellTypeAll_U
